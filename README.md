@@ -1,6 +1,6 @@
 # Advent of Code
 
-Solving problems in Elixir! (to the extent that I can)
+Solving problems in Elixir through 2025, and Gleam from 2026 on (in `gleam/`).
 
 ## Running a solution:
 
