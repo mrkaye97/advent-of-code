@@ -47,13 +47,17 @@ fn consider_candidates(
   point: grid.Point,
   size: Int,
 ) -> Int {
-  int.range(from: 1, to: size + 1, with: 0, run: fn(acc, n) {
+  let max_n = size - int.max(point.x, point.y)
+  let nw =
+    Corner(
+      corner: Northwest,
+      point: point,
+      value: dict.get(input, point) |> result.unwrap(False),
+    )
+
+  int.range(from: 1, to: max_n + 1, with: 0, run: fn(acc, n) {
     let sq = [
-      Corner(
-        corner: Northwest,
-        point: point,
-        value: dict.get(input, point) |> result.unwrap(False),
-      ),
+      nw,
       Corner(
         corner: Northeast,
         point: grid.Point(point.x + n, y: point.y),
